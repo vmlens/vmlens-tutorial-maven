@@ -12,7 +12,8 @@ public class CounterWithDataRaceCT {
 
     @Test
     public void parallelIncrement()  {
-        try (AllInterleavings allInterleavings = new AllInterleavings("counterWithDataRace.parallelIncrement")) {
+        try (AllInterleavings allInterleavings =
+                     new AllInterleavings("withDataRace.parallelIncrement")) {
             while (allInterleavings.hasNext()) {
                 CounterWithDataRace counter = new CounterWithDataRace();
                 runParallel(counter::increment,
@@ -24,7 +25,8 @@ public class CounterWithDataRaceCT {
 
     @Test
     public void parallelIncrementAndGet()  {
-        try (AllInterleavings allInterleavings = new AllInterleavings("counterWithDataRace.parallelIncrementAndGet")) {
+        try (AllInterleavings allInterleavings =
+                     new AllInterleavings("withDataRace.parallelIncrementAndGet")) {
             while (allInterleavings.hasNext()) {
                 CounterWithDataRace counter = new CounterWithDataRace();
                 runParallel(counter::increment,
